@@ -57,4 +57,5 @@
       port: 3000,
       open: true,
     },
+  base: '/SD4BA/', // <--- (Trùng tên với repo GitHub )
   });
