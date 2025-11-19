@@ -1,0 +1,62 @@
+/* Simulation Animation Styles */
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.7);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 15px rgba(249, 115, 22, 0);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes border-pulse {
+  0%, 100% {
+    border-color: #f97316;
+    border-width: 3px;
+  }
+  50% {
+    border-color: #ea580c;
+    border-width: 4px;
+  }
+}
+
+/* Active node in simulation */
+.simulation-active-node {
+  animation: pulse-glow 2s ease-in-out infinite, border-pulse 2s ease-in-out infinite;
+  position: relative;
+  z-index: 1000 !important;
+}
+
+/* Visited node */
+.simulation-visited-node {
+  opacity: 0.6;
+  filter: grayscale(30%);
+}
+
+/* Edge animation during simulation */
+@keyframes flow-indicator {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.simulation-active-edge {
+  stroke: #f97316 !important;
+  stroke-width: 3px !important;
+  stroke-dasharray: 8, 4;
+  animation: flow-indicator 1s linear infinite;
+}
+
+.simulation-active-edge .react-flow__edge-path {
+  stroke: #f97316 !important;
+  stroke-width: 3px !important;
+}
+
+.simulation-active-edge .react-flow__arrowhead {
+  fill: #f97316 !important;
+}
